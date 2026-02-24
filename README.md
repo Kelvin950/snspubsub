@@ -1,6 +1,6 @@
 # SNS PubSub
 
-A Go package that provides a simple wrapper around AWS SNS/SQS for publish-subscribe messaging patterns using the [Watermill](https://watermill.io/) library.
+A Go package that provides a simple wrapper around AWS SNS/SQS for publish-subscribe messaging patterns using the [Watermill](https://watermill.io/) library .
 
 ## Installation
 
