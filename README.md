@@ -5,7 +5,7 @@ A Go package that provides a simple wrapper around AWS SNS/SQS for publish-subsc
 ## Installation
 
 ```bash
-go get github.com/Kelvin950/snspubsub
+go get github.com/Kelvin950/snspubsup
 ```
 
 ## Prerequisites
