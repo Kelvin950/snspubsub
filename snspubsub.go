@@ -38,7 +38,7 @@ func NewSnsPubSub(cfg *aws.Config, logger watermill.LoggerAdapter, accountid, re
 	return s
 }
 
-func (s *SnsPubSub) CreateSnsSubscriber() (*sns.Subscriber, error) {
+func (s *SnsPubSub) CreateSnsSubscriber(name string) (*sns.Subscriber, error) {
 	topicResolver, err := sns.NewGenerateArnTopicResolver(s.Accountid, s.Region)
 	if err != nil {
 		return nil, err
@@ -54,7 +54,7 @@ func (s *SnsPubSub) CreateSnsSubscriber() (*sns.Subscriber, error) {
 				return "", err
 			}
 
-			return fmt.Sprintf("%v-%v", topic, watermill.NewUUID()), nil
+			return fmt.Sprintf("%v-%v", topic, name), nil
 		},
 	}
 
@@ -95,9 +95,9 @@ func (s *SnsPubSub) CreatePublisher(accountid, region string) error {
 	return nil
 }
 
-func (s SnsPubSub) CreateSqsConsumner(topic string) (<-chan *message.Message, error) {
+func (s SnsPubSub) CreateSqsConsumner(name string ,topic string) (<-chan *message.Message, error) {
 
-	subscriber  ,err := s.CreateSnsSubscriber()
+	subscriber  ,err := s.CreateSnsSubscriber(name)
 
 	if err!=nil{
 		return nil ,err 
