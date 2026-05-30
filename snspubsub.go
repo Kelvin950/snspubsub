@@ -54,7 +54,7 @@ func (s *SnsPubSub) CreateSnsSubscriber() (*sns.Subscriber, error) {
 				return "", err
 			}
 
-			return fmt.Sprintf("%v", topic), nil
+			return fmt.Sprintf("%v-%v", topic, watermill.NewUUID()), nil
 		},
 	}
 
